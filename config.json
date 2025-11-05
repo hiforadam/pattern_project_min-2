@@ -1,0 +1,51 @@
+{
+  "connectors": [
+    "First,",
+    "Then,",
+    "Finally,"
+  ],
+  "default_plan": [
+    "identify",
+    "analyze",
+    "conclude"
+  ],
+  "context_patterns": {
+    "identify": "question",
+    "analyze": "cause_effect",
+    "compare": "compare_contrast",
+    "plan": "procedure",
+    "conclude": "resolution"
+  },
+  "label_candidates": {
+    "generic": [
+      "question",
+      "example",
+      "resolution"
+    ],
+    "procedure": [
+      "procedure",
+      "listing",
+      "constraint"
+    ],
+    "comparison": [
+      "compare_contrast",
+      "evaluation",
+      "example"
+    ],
+    "definition": [
+      "definition",
+      "example",
+      "constraint"
+    ],
+    "causal_explanation": [
+      "cause_effect",
+      "example",
+      "implication"
+    ],
+    "recommendation": [
+      "evaluation",
+      "recommendation",
+      "constraint"
+    ]
+  }
+}

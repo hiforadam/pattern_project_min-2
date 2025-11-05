@@ -1,0 +1,70 @@
+{
+  "trans_counts": {
+    "question->cause_effect": 155.69999999999956,
+    "cause_effect->example": 155.69999999999956,
+    "example->resolution": 310.2000000000002,
+    "question->compare_contrast": 160.99999999999955,
+    "compare_contrast->evaluation": 160.99999999999955,
+    "evaluation->resolution": 146.29999999999964,
+    "question->evaluation": 149.19999999999962,
+    "evaluation->recommendation": 149.19999999999962,
+    "recommendation->resolution": 135.2999999999997,
+    "example->cause_effect": 5.6000000000000005,
+    "question->procedure": 174.89999999999952,
+    "procedure->listing": 174.89999999999952,
+    "listing->resolution": 159.49999999999957,
+    "evaluation->evaluation": 2.0999999999999996,
+    "recommendation->evaluation": 6.300000000000001,
+    "definition->example": 164.99999999999955,
+    "evaluation->question": 8.4,
+    "listing->question": 6.300000000000001,
+    "listing->listing": 5.6000000000000005,
+    "evaluation->compare_contrast": 4.2,
+    "listing->procedure": 3.5,
+    "example->question": 2.8,
+    "recommendation->recommendation": 4.8,
+    "recommendation->question": 2.8,
+    "example->example": 2.0999999999999996
+  },
+  "label_prior": {
+    "question": 661.1000000000078,
+    "cause_effect": 161.29999999999953,
+    "example": 322.8000000000002,
+    "resolution": 751.3000000000093,
+    "compare_contrast": 165.19999999999953,
+    "evaluation": 318.59999999999997,
+    "recommendation": 153.99999999999957,
+    "procedure": 178.39999999999955,
+    "listing": 180.49999999999952,
+    "definition": 164.99999999999955
+  },
+  "goal_prior": {
+    "explanation": {
+      "question": 155.69999999999956
+    },
+    "comparison": {
+      "question": 160.99999999999955
+    },
+    "recommendation": {
+      "question": 149.19999999999962
+    },
+    "procedure": {
+      "question": 174.89999999999952
+    },
+    "definition": {
+      "definition": 164.99999999999955
+    }
+  },
+  "labels": [
+    "cause_effect",
+    "compare_contrast",
+    "definition",
+    "evaluation",
+    "example",
+    "listing",
+    "procedure",
+    "question",
+    "recommendation",
+    "resolution"
+  ]
+}

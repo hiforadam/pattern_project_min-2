@@ -1,0 +1,16 @@
+{
+  "routes": [
+    "question→cause_effect→example→resolution",
+    "resolution→example→example→definition",
+    "definition→example→example→resolution",
+    "resolution→recommendation→evaluation→question",
+    "definition→example→resolution→resolution",
+    "question→compare_contrast→evaluation→resolution",
+    "resolution→definition→example→definition",
+    "question→evaluation→recommendation→resolution",
+    "definition→example→definition→resolution",
+    "resolution→evaluation→compare_contrast→question",
+    "resolution→example→cause_effect→question",
+    "resolution→resolution→example→definition"
+  ]
+}

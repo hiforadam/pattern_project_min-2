@@ -1,0 +1,41 @@
+{
+  "prior": {
+    "question->cause_effect": 0.24297752808988762,
+    "cause_effect->example": 1.0,
+    "example->resolution": 0.9672591206735265,
+    "question->compare_contrast": 0.25124843945068664,
+    "compare_contrast->evaluation": 1.0,
+    "evaluation->resolution": 0.4716312056737588,
+    "question->evaluation": 0.23283395755305872,
+    "evaluation->recommendation": 0.48098001289490644,
+    "recommendation->resolution": 0.9068364611260049,
+    "example->cause_effect": 0.017461802307452434,
+    "question->procedure": 0.27294007490636707,
+    "procedure->listing": 1.0,
+    "listing->resolution": 0.911949685534591,
+    "evaluation->evaluation": 0.006769825918762104,
+    "recommendation->evaluation": 0.04222520107238614,
+    "definition->example": 1.0,
+    "evaluation->question": 0.027079303675048422,
+    "listing->question": 0.036020583190394605,
+    "listing->listing": 0.032018296169239645,
+    "evaluation->compare_contrast": 0.013539651837524211,
+    "listing->procedure": 0.020011435105774775,
+    "example->question": 0.008730901153726217,
+    "recommendation->recommendation": 0.03217158176943705,
+    "recommendation->question": 0.018766756032171615,
+    "example->example": 0.006548175865294661
+  },
+  "labels": [
+    "cause_effect",
+    "compare_contrast",
+    "definition",
+    "evaluation",
+    "example",
+    "listing",
+    "procedure",
+    "question",
+    "recommendation",
+    "resolution"
+  ]
+}

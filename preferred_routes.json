@@ -1,0 +1,32 @@
+{
+  "explanation": [
+    "question",
+    "cause_effect",
+    "example",
+    "resolution"
+  ],
+  "definition": [
+    "definition",
+    "example",
+    "constraint",
+    "resolution"
+  ],
+  "procedure": [
+    "question",
+    "procedure",
+    "listing",
+    "resolution"
+  ],
+  "comparison": [
+    "question",
+    "compare_contrast",
+    "evaluation",
+    "resolution"
+  ],
+  "recommendation": [
+    "question",
+    "evaluation",
+    "recommendation",
+    "resolution"
+  ]
+}

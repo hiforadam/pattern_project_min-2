@@ -1,0 +1,140 @@
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "question"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "question"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "listing"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "cause_effect"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "question"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "cause_effect"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "listing"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "evaluation"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "question"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "compare_contrast"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "recommendation"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "question"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "compare_contrast"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "evaluation"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "explanation", "route": ["question", "cause_effect", "example", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "comparison", "route": ["question", "compare_contrast", "evaluation", "resolution"]}
+{"goal": "recommendation", "route": ["question", "evaluation", "recommendation", "resolution"]}
+{"goal": "definition", "route": ["definition", "example", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "listing"]}
+{"goal": "procedure", "route": ["question", "procedure", "listing", "resolution"]}

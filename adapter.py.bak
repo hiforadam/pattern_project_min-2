@@ -1,0 +1,160 @@
+# -*- coding: utf-8 -*-
+"""
+adapter.py — Pattern-based generator with self-learning memory + temporal & anti-pattern control
+Author: Pattern Project (Dual-Mind adaptive + temporal refinement edition)
+"""
+
+import fastjson as json
+import os, re, random, math, time
+from collections import defaultdict, Counter
+
+MEMORY_FILE = "artifacts/pattern_memory.json"
+ANTI_FILE = "artifacts/anti_patterns.json"
+
+# ======================================================
+# Unconscious Pattern Memory (Temporal + Anti-pattern aware)
+# ======================================================
+class PatternInfluenceMemory:
+    def __init__(self):
+        self.memory = defaultdict(Counter)
+        self.strength = defaultdict(float)
+        self.last_seen = {}  # temporal harmonizer: route -> timestamp
+        self.anti_patterns = set()
+
+        # Load memory
+        if os.path.exists(MEMORY_FILE):
+            try:
+                saved = json.load(open(MEMORY_FILE, "r", encoding="utf-8"))
+                self.memory = defaultdict(Counter, {k: Counter(v) for k, v in saved.get("memory", {}).items()})
+                self.strength = defaultdict(float, saved.get("strength", {}))
+                self.last_seen = saved.get("last_seen", {})
+            except Exception:
+                pass
+
+        # Load anti-patterns
+        if os.path.exists(ANTI_FILE):
+            try:
+                anti = json.load(open(ANTI_FILE, "r", encoding="utf-8"))
+                self.anti_patterns = set(anti.get("routes", []))
+            except Exception:
+                pass
+
+    # ---------------- Temporal Harmonizer ----------------
+    def temporal_update(self, route_key: str):
+        now = time.time()
+        if route_key in self.last_seen:
+            delta = now - self.last_seen[route_key]
+            if delta < 3:  # אם המודל משתמש באותה תבנית שוב מהר מדי
+                # נחליש אותה זמנית
+                self.strength[route_key] *= 0.95
+        self.last_seen[route_key] = now
+
+    # ---------------- Anti-Pattern Control ----------------
+    def penalize_if_repetitive(self, route_key: str, text: str):
+        words = text.split()
+        rep_ratio = len(words) - len(set(words))
+        if rep_ratio > 5:
+            # נחשב כתבנית רעה
+            self.anti_patterns.add(route_key)
+            self.strength[route_key] *= 0.8
+
+    # ---------------- Observation ----------------
+    def observe(self, route: list[str], text: str):
+        route_key = "→".join(route)
+        tokens = [t for t in re.findall(r"[A-Za-zא-ת]+", text) if len(t) > 2]
+
+        for i in range(len(tokens) - 1):
+            self.memory[tokens[i]][tokens[i + 1]] += 1
+
+        uniq_ratio = len(set(tokens)) / (len(tokens) + 1)
+        self.strength[route_key] += uniq_ratio
+
+        self.temporal_update(route_key)
+        self.penalize_if_repetitive(route_key, text)
+
+    # ---------------- Suggestion ----------------
+    def suggest_next(self, word: str, k: int = 2):
+        if word not in self.memory:
+            return []
+        c = self.memory[word]
+        total = sum(c.values()) or 1
+        items = list(c.items())
+        probs = [v / total for _, v in items]
+        chosen = random.choices([w for w, _ in items], weights=probs, k=min(k, len(items)))
+        return chosen
+
+    # ---------------- Save ----------------
+    def save(self):
+        os.makedirs("artifacts", exist_ok=True)
+        json.dump({
+            "memory": {k: dict(v) for k, v in self.memory.items()},
+            "strength": dict(self.strength),
+            "last_seen": self.last_seen
+        }, open(MEMORY_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump({"routes": list(self.anti_patterns)}, open(ANTI_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+# ======================================================
+# Conscious Text Synthesizer
+# ======================================================
+class PatternLanguageSynthesizer:
+    def __init__(self, memory: PatternInfluenceMemory):
+        self.memory = memory
+        self.templates = {
+            "question": "The main question is how {topic} operates.",
+            "definition": "Let's define {topic} clearly and precisely.",
+            "cause_effect": "{topic} involves causes that lead to specific effects.",
+            "compare_contrast": "By comparing both sides of {topic}, we reveal subtle differences and harmonies.",
+            "procedure": "To understand {topic}, follow these concise steps.",
+            "listing": "Consider the main elements of {topic}.",
+            "constraint": "However, there are constraints that limit {topic} in practice.",
+            "evaluation": "We can evaluate {topic} by its clarity, harmony, and purpose.",
+            "recommendation": "The best recommendation about {topic} balances structure and creativity.",
+            "example": "For example, {topic} illustrates how pattern and meaning connect.",
+            "implication": "This implies deeper understanding through {topic}.",
+            "resolution": "In conclusion, {topic} shows harmony between idea and execution."
+        }
+
+    def _generate_segment(self, label: str, topic: str):
+        base = self.templates.get(label, f"{topic} connects multiple ideas.")
+        self.memory.observe([label], base)
+        return base.format(topic=topic)
+
+    def generate(self, prompt: str, route: list[str], connectors=None):
+        if connectors is None:
+            connectors = ["First,", "Then,", "Next,", "Finally,"]
+        topic = prompt.strip(" ?!.")
+        parts, ci = [], 0
+        for label in route:
+            conn = connectors[min(ci, len(connectors) - 1)]
+            ci += 1
+            segment = self._generate_segment(label, topic)
+            if label in {"evaluation", "recommendation", "example"}:
+                words = segment.split()
+                if len(words) > 3:
+                    extra = self.memory.suggest_next(words[-2], 2)
+                    if extra:
+                        segment += " " + " ".join(extra)
+            parts.append(f"{conn} {segment}")
+        text = re.sub(r"\s+", " ", " ".join(parts)).strip()
+        if not text.endswith("."):
+            text += "."
+        return text
+
+# ======================================================
+# Adapter Integration
+# ======================================================
+class PatternAdapter:
+    def __init__(self):
+        self.memory = PatternInfluenceMemory()
+        self.generator = PatternLanguageSynthesizer(self.memory)
+
+    def generate(self, prompt: str, route: list[str]) -> str:
+        route_key = "→".join(route)
+        if route_key in self.memory.anti_patterns:
+            # נסה לשנות תבנית כדי להימנע מאנטי-דפוס
+            alt = route[::-1] if len(route) > 2 else route
+            route = alt
+        text = self.generator.generate(prompt, route)
+        self.memory.observe(route, text)
+        self.memory.save()
+        return text

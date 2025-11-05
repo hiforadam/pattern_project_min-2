@@ -1,0 +1,183 @@
+# -*- coding: utf-8 -*-
+"""
+core.py — Pattern-decision engine with temporal & anti-pattern reinforcement
+Author: Pattern Project — Conscious/Unconscious integration (Temporal + Anti-learning)
+"""
+
+from __future__ import annotations
+import fastjson as json
+import os, math, random
+from collections import defaultdict, Counter
+from typing import List, Dict, Tuple, Any
+from adapter import PatternAdapter
+
+RANDOM_SEED = 13
+random.seed(RANDOM_SEED)
+
+# ======================================================
+# CONFIG
+# ======================================================
+class Config:
+    def __init__(self, path: str):
+        with open(path, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        self.connectors = cfg.get("connectors", ["First,", "Then,", "Finally,"])
+        self.default_plan = cfg.get("default_plan", ["identify", "analyze", "conclude"])
+        self.context_patterns = cfg.get("context_patterns", {
+            "identify": "question",
+            "analyze": "cause_effect",
+            "compare": "compare_contrast",
+            "plan": "procedure",
+            "conclude": "resolution"
+        })
+        self.label_candidates = cfg.get("label_candidates", {})
+
+# ======================================================
+# INFLUENCE GRAPH
+# ======================================================
+class InfluenceGraph:
+    def __init__(self):
+        self.trans_counts = Counter()
+        self.label_prior = Counter()
+        self.goal_prior = defaultdict(Counter)
+        self.labels = set()
+
+    def fit(self, routes, goals):
+        for route, goal in zip(routes, goals):
+            for l in route:
+                self.label_prior[l] += 1
+                self.labels.add(l)
+            for a, b in zip(route, route[1:]):
+                self.trans_counts[(a, b)] += 1
+            if route:
+                self.goal_prior[goal][route[0]] += 1
+
+    def prob(self, a, b, alpha=0.5):
+        t = self.trans_counts[(a, b)]
+        total = sum(v for (x, _), v in self.trans_counts.items() if x == a)
+        distinct = max(len(self.labels), 1)
+        return (t + alpha) / (total + alpha * distinct)
+
+    def start_prob(self, goal, label, alpha=0.5):
+        c = self.goal_prior[goal][label]
+        total = sum(self.goal_prior[goal].values()) or 0
+        distinct = max(len(self.labels), 1)
+        return (c + alpha) / (total + alpha * distinct)
+
+    def to_dict(self):
+        return {
+            "trans_counts": {f"{a}->{b}": int(v) for (a, b), v in self.trans_counts.items()},
+            "label_prior": dict(self.label_prior),
+            "goal_prior": {g: dict(c) for g, c in self.goal_prior.items()},
+            "labels": sorted(self.labels)
+        }
+
+    @staticmethod
+    def from_dict(d):
+        ig = InfluenceGraph()
+        for k, v in d.get("trans_counts", {}).items():
+            a, b = k.split("->")
+            ig.trans_counts[(a, b)] = int(v)
+        ig.label_prior = Counter(d.get("label_prior", {}))
+        ig.goal_prior = defaultdict(Counter, {g: Counter(c) for g, c in d.get("goal_prior", {}).items()})
+        ig.labels = set(d.get("labels", []))
+        return ig
+
+# ======================================================
+# HARMONY
+# ======================================================
+class Harmony:
+    @staticmethod
+    def score(route):
+        if not route:
+            return 0.0
+        uniq = len(set(route)) / len(route)
+        tail_bonus = 0.15 if route[-1] in {"resolution", "recommendation"} else 0.0
+        length_pen = max(0.0, (len(route) - 5) * 0.05)
+        return uniq + tail_bonus - length_pen
+
+# ======================================================
+# PATTERN DECISION ENGINE (Temporal-aware)
+# ======================================================
+class PatternDecisionEngine:
+    def __init__(self, cfg, ig):
+        self.cfg = cfg
+        self.ig = ig
+
+    def _candidate_labels_for_goal(self, goal):
+        mapping = {
+            "explanation": ["question", "cause_effect", "example", "resolution"],
+            "definition": ["definition", "example", "constraint", "resolution"],
+            "procedure": ["question", "procedure", "listing", "resolution"],
+            "comparison": ["question", "compare_contrast", "evaluation", "resolution"],
+            "recommendation": ["question", "evaluation", "recommendation", "resolution"]
+        }
+        return mapping.get(goal, ["question", "cause_effect", "resolution"])
+
+    def plan_route(self, prompt, goal, min_len=3, max_len=4):
+        cand = self._candidate_labels_for_goal(goal)
+        L = random.randint(min_len, max_len)
+        start = max(cand, key=lambda l: self.ig.start_prob(goal, l))
+        route = [start]
+
+        for _ in range(L - 1):
+            next_label = max(
+                cand,
+                key=lambda l: self.ig.prob(route[-1], l) + Harmony.score(route + [l])
+            )
+            route.append(next_label)
+        return route
+
+# ======================================================
+# GRAPHLLM GENERATOR
+# ======================================================
+class GraphLLMGenerator:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.adapter = PatternAdapter()
+
+    def generate(self, prompt, route):
+        return self.adapter.generate(prompt, route)
+
+# ======================================================
+# TRAINING & INFERENCE
+# ======================================================
+def load_jsonl(path):
+    items = []
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                items.append(json.loads(line))
+    return items
+
+def save_json(path, obj):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+
+def train(data_dir, out_dir, cfg_path):
+    cfg = Config(cfg_path)
+    routes, goals = [], []
+    for name in os.listdir(data_dir):
+        if not name.endswith(".jsonl"):
+            continue
+        for ex in load_jsonl(os.path.join(data_dir, name)):
+            route = ex.get("route") or []
+            goal = ex.get("goal", "explanation")
+            if route:
+                routes.append(route)
+                goals.append(goal)
+    ig = InfluenceGraph()
+    ig.fit(routes, goals)
+    os.makedirs(out_dir, exist_ok=True)
+    save_json(os.path.join(out_dir, "influence_graph.json"), ig.to_dict())
+    return {"num_routes": len(routes), "goals": Counter(goals), "labels": sorted(ig.labels)}
+
+def infer(prompt, goal, artifacts_dir, cfg_path):
+    cfg = Config(cfg_path)
+    with open(os.path.join(artifacts_dir, "influence_graph.json"), "r", encoding="utf-8") as f:
+        ig = InfluenceGraph.from_dict(json.load(f))
+    engine = PatternDecisionEngine(cfg, ig)
+    route = engine.plan_route(prompt, goal)
+    gen = GraphLLMGenerator(cfg)
+    text = gen.generate(prompt, route)
+    return {"prompt": prompt, "goal": goal, "route": route, "text": text}

@@ -1,0 +1,12 @@
+# Minimal deps to speed up I/O and prepare for optional accelerations
+orjson>=3.10.0           # fast JSON (used automatically via fastjson shim)
+regex>=2024.7.24         # robust pattern ops (future-proof)
+numpy>=1.26.0            # numeric utils (optional use in your code)
+scikit-learn>=1.5.0      # light pattern selection / baselines if you choose
+tqdm>=4.67.1             # progress bars
+# Optional heavier deps (comment-in if/when you use them)
+# torch==2.9.0           # MPS acceleration on Apple Silicon
+# accelerate>=1.0.0      # device placement (if you add Torch)
+# networkx>=3.3          # graph ops for pattern influence graphs
+# pandas>=2.2.2          # tabular analysis
+# scipy>=1.13.0          # correlations, normalization, etc.
